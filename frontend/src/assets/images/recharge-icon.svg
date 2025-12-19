@@ -1,0 +1,18 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rechargeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="8" width="24" height="48" rx="6" fill="url(#rechargeGrad)" opacity="0.2"/>
+  <rect x="22" y="10" width="20" height="44" rx="4" fill="url(#rechargeGrad)"/>
+  <rect x="26" y="16" width="12" height="20" rx="2" fill="#1F2937"/>
+  <path d="M28 22h8l-4 6h4l-4 8-4-6h4l-4-8z" fill="#F59E0B"/>
+  <circle cx="32" cy="46" r="3" fill="#1F2937"/>
+  <circle cx="32" cy="46" r="1" fill="white"/>
+  <rect x="28" y="12" width="8" height="2" rx="1" fill="#10B981"/>
+  <circle cx="12" cy="20" r="6" fill="#06B6D4" opacity="0.4"/>
+  <circle cx="52" cy="44" r="6" fill="#8B5CF6" opacity="0.4"/>
+</svg>
