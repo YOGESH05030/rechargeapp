@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Smartphone, CreditCard, Clock, Shield, Star, Wifi, ArrowRight, Filter } from 'lucide-react'
-import { plansAPI } from '../api/api'
+import { plansAPI, testConnection } from '../api/api'
 import { useTheme } from '../context/ThemeContext'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -21,12 +21,9 @@ const Plans = () => {
     try {
       console.log('📋 Plans page: Fetching plans...')
       
-      // Test backend connection
-      try {
-        await fetch('http://localhost:5000/api/health')
-        console.log('✅ Backend connection successful')
-      } catch (connError) {
-        console.error('❌ Backend not running')
+      const healthy = await testConnection()
+      if (!healthy) {
+        console.error('❌ Backend not reachable')
         setPlans([])
         setLoading(false)
         return

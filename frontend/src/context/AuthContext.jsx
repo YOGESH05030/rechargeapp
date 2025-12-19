@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import { authAPI } from '../api/api'
+import { authAPI, testConnection } from '../api/api'
 
 const AuthContext = createContext()
 
@@ -30,10 +30,8 @@ export const AuthProvider = ({ children }) => {
     try {
       console.log('🔐 Frontend login attempt:', { email, password })
       
-      // Test backend connection first
-      try {
-        await fetch('http://localhost:5000/api/health')
-      } catch (connError) {
+      const healthy = await testConnection()
+      if (!healthy) {
         console.error('❌ Backend connection failed')
         return { 
           success: false, 

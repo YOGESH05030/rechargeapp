@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { AlertCircle, CheckCircle, Clock, ExternalLink } from 'lucide-react'
+import { healthCheck } from '../api/api'
 
 const AtlasStatus = () => {
   const [status, setStatus] = useState(null)
@@ -14,8 +15,8 @@ const AtlasStatus = () => {
 
   const checkAtlasStatus = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/health')
-      const data = await response.json()
+      const response = await healthCheck()
+      const data = response.data
       setStatus(data)
     } catch (error) {
       setStatus({

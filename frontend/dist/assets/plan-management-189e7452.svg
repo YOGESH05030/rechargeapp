@@ -1,0 +1,17 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="planGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="50%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#planGrad)" opacity="0.1"/>
+  <rect x="12" y="16" width="40" height="32" rx="4" fill="url(#planGrad)"/>
+  <rect x="16" y="20" width="32" height="4" rx="2" fill="white"/>
+  <rect x="16" y="28" width="24" height="3" rx="1.5" fill="white" opacity="0.8"/>
+  <rect x="16" y="34" width="20" height="3" rx="1.5" fill="white" opacity="0.6"/>
+  <circle cx="44" cy="24" r="6" fill="#F59E0B"/>
+  <path d="M41 24l2 2 4-4" stroke="white" stroke-width="1.5" fill="none"/>
+  <rect x="16" y="40" width="16" height="4" rx="2" fill="#10B981"/>
+</svg>

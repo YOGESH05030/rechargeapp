@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { plansAPI } from '../api/api'
+import { plansAPI, testConnection } from '../api/api'
 
 export const usePlans = () => {
   const [plans, setPlans] = useState([])
@@ -12,18 +12,8 @@ export const usePlans = () => {
       setError(null)
       console.log('📋 Frontend: Fetching plans from API...')
       
-      // Test backend connection first
-      try {
-        const healthResponse = await fetch('http://localhost:5000/api/health', {
-          method: 'GET',
-          headers: { 'Content-Type': 'application/json' }
-        })
-        if (!healthResponse.ok) {
-          throw new Error(`Backend responded with status: ${healthResponse.status}`)
-        }
-        console.log('✅ Backend connection successful')
-      } catch (connError) {
-        console.error('❌ Backend connection failed:', connError)
+      const healthy = await testConnection()
+      if (!healthy) {
         throw new Error('Backend server not running or unreachable. Please start the server.')
       }
       

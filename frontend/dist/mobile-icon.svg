@@ -1,0 +1,31 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#A855F7;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C084FC;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Mobile Phone Body -->
+  <rect x="8" y="2" width="16" height="28" rx="4" ry="4" fill="url(#gradient)" stroke="#E5E7EB" stroke-width="0.5"/>
+  
+  <!-- Screen -->
+  <rect x="10" y="6" width="12" height="18" rx="2" ry="2" fill="#1F2937"/>
+  
+  <!-- Signal Bars -->
+  <rect x="12" y="8" width="1.5" height="2" fill="#10B981"/>
+  <rect x="14" y="7" width="1.5" height="3" fill="#10B981"/>
+  <rect x="16" y="6" width="1.5" height="4" fill="#10B981"/>
+  <rect x="18" y="5" width="1.5" height="5" fill="#10B981"/>
+  
+  <!-- Battery Icon -->
+  <rect x="17" y="12" width="3" height="1.5" rx="0.3" fill="#F59E0B"/>
+  <rect x="20" y="12.3" width="0.5" height="0.9" rx="0.2" fill="#F59E0B"/>
+  
+  <!-- Recharge Symbol (Lightning-like but different) -->
+  <path d="M14 14 L16 14 L15 16 L17 16 L15 19 L13 17 L14 17 Z" fill="#06B6D4"/>
+  
+  <!-- Home Button -->
+  <circle cx="16" cy="26.5" r="1.5" fill="#6B7280"/>
+</svg>

@@ -1,10 +1,32 @@
 import axios from 'axios'
 
-// Backend API URL
-const BASE_URL = 'http://localhost:5000/api'
+// Backend API URL resolver (supports Render/production + local dev)
+const resolveBaseUrl = () => {
+  const envUrl = (
+    import.meta?.env?.VITE_API_URL ||
+    import.meta?.env?.VITE_BACKEND_URL ||
+    import.meta?.env?.VITE_RENDER_BACKEND_URL ||
+    (typeof window !== 'undefined' ? window.__BACKEND_URL__ : undefined)
+  )
+  if (envUrl) {
+    return envUrl.replace(/\/$/, '')
+  }
+
+  if (typeof window !== 'undefined') {
+    const origin = window.location.origin.replace(/\/$/, '')
+    const isLocal = origin.includes('localhost') || origin.includes('127.0.0.1')
+
+    // In local development, talk to local backend
+    return isLocal ? 'https://rechargeapp-bcrh.onrender.com' : `${origin}/api`
+  }
+
+  return 'https://rechargeapp-bcrh.onrender.com'
+}
+
+export const API_BASE_URL = resolveBaseUrl()
 
 const api = axios.create({
-  baseURL: BASE_URL,
+  baseURL: API_BASE_URL,
   timeout: 30000,
   headers: {
     'Content-Type': 'application/json',
@@ -58,15 +80,17 @@ export const authAPI = {
   register: (userData) => api.post('/auth/register', userData),
 }
 
+export const healthCheck = () => api.get('/health')
+
 // Test connection function
 export const testConnection = async () => {
   try {
-    const response = await api.get('/health')
+    await healthCheck()
     console.log('✅ Backend connection successful')
     return true
   } catch (error) {
     console.error('❌ Backend connection failed:', error.message)
-    console.log('💡 Make sure backend server is running on port 5000')
+    console.log(`💡 Make sure backend server is reachable at ${API_BASE_URL}`)
     return false
   }
 }
